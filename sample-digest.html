@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Dev Digest · May 4 – 7, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+    --code-bg: #f1f5f9;
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --code-bg: #0f172a;
+    }
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .page-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: .35rem;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    margin-top: .5rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .2rem .7rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .generated-at {
+    font-size: .8rem;
+    color: var(--text-subtle);
+    margin-top: .5rem;
+  }
+
+  /* Repo cards */
+  .repos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border-left: 3px solid var(--repo-color);
+  }
+
+  .repo-header {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .9rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .repo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--repo-color);
+    flex-shrink: 0;
+  }
+
+  .repo-name {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+
+  .repo-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .repo-title-link:hover { text-decoration: underline; }
+
+  .repo-count {
+    font-size: .78rem;
+    color: var(--text-subtle);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .15rem .55rem;
+    white-space: nowrap;
+  }
+
+  .repo-body {
+    padding: .75rem 1.2rem 1rem;
+  }
+
+  /* Day groups */
+  .day-group {
+    margin-top: .85rem;
+  }
+
+  .day-group:first-child { margin-top: .2rem; }
+
+  .day-label {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-subtle);
+    margin-bottom: .4rem;
+  }
+
+  .commit-list {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+
+  .commit-row {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    font-size: .9rem;
+    padding: .2rem 0;
+  }
+
+  .commit-hash {
+    font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+    font-size: .77rem;
+    color: var(--repo-color);
+    background: color-mix(in srgb, var(--repo-color) 10%, transparent);
+    border-radius: 4px;
+    padding: .1rem .4rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  a.commit-hash:hover { text-decoration: underline; }
+
+  .commit-msg {
+    color: var(--text);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+  }
+
+  .empty-state code {
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: .1rem .4rem;
+    font-size: .9em;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; padding: 1rem; }
+    .repo-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="page-header">
+    <h1>Weekly Dev Digest</h1>
+    <div class="header-meta">
+      <span class="badge">📅 May 4 – 7, 2026</span>
+      <span class="badge">📁 2 repos</span>
+      <span class="badge">✏️ 5 commits</span>
+    </div>
+    <p class="generated-at">Generated Thursday, May 7, 2026 at 8:21 AM · <code>gitbrief</code></p>
+  </header>
+
+  <main class="repos">
+    
+    <section class="repo-card" style="--repo-color: #6366f1">
+      <div class="repo-header">
+        <span class="repo-dot"></span>
+        <h2 class="repo-name">my-project</h2>
+        <span class="repo-count">3 commits</span>
+      </div>
+      <div class="repo-body">
+        <div class="day-group">
+          <div class="day-label">Thu, May 7</div>
+          <div class="commit-list">
+          <div class="commit-row">
+            <span class="commit-hash">b4a796e</span>
+            <span class="commit-msg">Update hero section copy</span>
+          </div>
+          </div>
+        </div>
+        <div class="day-group">
+          <div class="day-label">Wed, May 6</div>
+          <div class="commit-list">
+          <div class="commit-row">
+            <span class="commit-hash">34dfe86</span>
+            <span class="commit-msg">Add dark mode toggle</span>
+          </div>
+          <div class="commit-row">
+            <span class="commit-hash">5276346</span>
+            <span class="commit-msg">Fixed responsive layout on mobile</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="repo-card" style="--repo-color: #10b981">
+      <div class="repo-header">
+        <span class="repo-dot"></span>
+        <h2 class="repo-name">api-server</h2>
+        <span class="repo-count">2 commits</span>
+      </div>
+      <div class="repo-body">
+        <div class="day-group">
+          <div class="day-label">Tue, May 5</div>
+          <div class="commit-list">
+          <div class="commit-row">
+            <span class="commit-hash">6445b01</span>
+            <span class="commit-msg">Implement rate limiting middleware</span>
+          </div>
+          </div>
+        </div>
+        <div class="day-group">
+          <div class="day-label">Mon, May 4</div>
+          <div class="commit-list">
+          <div class="commit-row">
+            <span class="commit-hash">f54df25</span>
+            <span class="commit-msg">Fix auth token refresh bug</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

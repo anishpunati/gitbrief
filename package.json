@@ -1,0 +1,37 @@
+{
+  "name": "gitbrief",
+  "version": "1.0.0",
+  "description": "Instant weekly git digest — scan local repos, output beautiful Markdown or HTML",
+  "keywords": [
+    "git",
+    "standup",
+    "weekly",
+    "digest",
+    "report",
+    "commits",
+    "devlog",
+    "cli"
+  ],
+  "homepage": "https://github.com/anishpunati/gitbrief#readme",
+  "bugs": {
+    "url": "https://github.com/anishpunati/gitbrief/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anishpunati/gitbrief.git"
+  },
+  "license": "MIT",
+  "author": "Anish Punati <anishpunati@gmail.com>",
+  "bin": {
+    "gitbrief": "bin/gitbrief.js"
+  },
+  "main": "./bin/gitbrief.js",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
